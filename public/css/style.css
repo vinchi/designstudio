@@ -1,0 +1,357 @@
+/* 전체 스타일 */
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+}
+
+/* 네비게이션 */
+.navbar {
+    background-color: #667eea !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: white !important;
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+    font-weight: 500;
+    margin: 0 15px;
+    padding: 8px 16px !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white !important;
+    transform: translateY(-1px);
+}
+
+.navbar-nav .nav-link:focus {
+    color: white !important;
+}
+
+.dropdown-menu {
+    background-color: white;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.dropdown-item {
+    color: #333 !important;
+    padding: 10px 20px;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #667eea !important;
+}
+
+/* 히어로 섹션 */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 500px;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* 서비스 카드 */
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1);
+}
+
+/* 프로세스 스텝 */
+.process-step {
+    margin-bottom: 2rem;
+}
+
+.step-number, .step-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.process-step:hover .step-number,
+.process-step:hover .step-icon {
+    transform: scale(1.1);
+}
+
+/* 가격 옵션 */
+.price-option {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.price-option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* 로고 샘플 */
+.logo-sample {
+    transition: transform 0.3s ease;
+}
+
+.logo-sample:hover {
+    transform: scale(1.05);
+}
+
+.sample-logo {
+    transition: transform 0.3s ease;
+}
+
+.logo-sample:hover .sample-logo {
+    transform: rotate(5deg);
+}
+
+/* 간판 샘플 */
+.signboard-sample {
+    transition: transform 0.3s ease;
+}
+
+.signboard-sample:hover {
+    transform: scale(1.05);
+}
+
+/* 명함 샘플 */
+.business-card-sample {
+    transition: transform 0.3s ease;
+}
+
+.business-card-sample:hover {
+    transform: scale(1.05) rotateY(5deg);
+}
+
+/* 옵션 카드 */
+.option-card {
+    transition: transform 0.3s ease;
+}
+
+.option-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 폼 스타일 */
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* 버튼 애니메이션 */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* 카드 그림자 */
+.card {
+    border: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.shadow-sm:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 푸터 */
+footer {
+    margin-top: auto;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 400px;
+        text-align: center;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .service-card {
+        margin-bottom: 1rem;
+    }
+    
+    .price-option {
+        margin-bottom: 1rem;
+    }
+    
+    .navbar-nav .nav-link {
+        margin: 5px 0;
+        text-align: center;
+    }
+    
+    .navbar-collapse {
+        background-color: rgba(102, 126, 234, 0.95);
+        border-radius: 10px;
+        margin-top: 10px;
+        padding: 15px;
+    }
+}
+
+/* 애니메이션 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* 로딩 스피너 */
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 알림 스타일 */
+.alert {
+    border: none;
+    border-radius: 10px;
+}
+
+/* 스크롤 시 네비게이션 스타일 */
+.navbar-scrolled {
+    background-color: #5a6fd8 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* 드롭다운 메뉴 */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+/* 가격 표시 */
+.price {
+    font-family: 'Arial', sans-serif;
+}
+
+/* 특별 효과 */
+.text-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 새로운 가격 플랜 스타일 */
+.pricing-plans {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.popular-badge {
+    z-index: 10;
+}
+
+.popular-badge .badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.price-main {
+    color: #333;
+    line-height: 1;
+}
+
+.pricing-card .btn {
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.pricing-card .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.pricing-card .btn-primary:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.pricing-card ul li {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.pricing-card .fas.fa-check {
+    font-size: 0.9rem;
+}
+
+/* 프리미엄 카드 특별 스타일 */
+.pricing-card.border-primary {
+    position: relative;
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+}
+
+.pricing-card.border-primary::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: inherit;
+    z-index: -1;
+}

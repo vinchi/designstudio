@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>결제 취소 - 홈페이지 마켓플레이스</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body p-5 text-center">
+                        <i class="fas fa-times-circle fa-4x text-warning mb-3"></i>
+                        <h3 class="text-warning mb-3">결제가 취소되었습니다</h3>
+                        <p class="text-muted mb-4" id="fail-message">결제가 취소되거나 실패했습니다.</p>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a href="/" class="btn btn-primary me-md-2">홈으로 돌아가기</a>
+                            <button class="btn btn-outline-primary" onclick="history.back()">다시 시도</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // URL에서 파라미터 추출
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const message = urlParams.get('message');
+        const orderId = urlParams.get('orderId');
+        
+        if (message) {
+            document.getElementById('fail-message').textContent = message;
+        }
+        
+        // 서버에 결제 실패 알림
+        if (orderId) {
+            fetch('/payment/fail', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    orderId: orderId,
+                    code: code,
+                    message: message
+                })
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
